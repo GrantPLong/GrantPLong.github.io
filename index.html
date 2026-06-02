@@ -58,6 +58,28 @@
                     padding: 10px;
                 }
             }
+
+            .egg-link {
+                color: inherit;
+                text-decoration: none;
+                border-bottom: 1px dotted #aaa;
+                cursor: pointer;
+            }
+            .egg-link:hover { border-bottom-color: #555; }
+
+            #banana-egg {
+                position: fixed;
+                bottom: 30px;
+                right: 60px;
+                font-size: 22px;
+                opacity: 0.35;
+                cursor: pointer;
+                transition: opacity 0.2s, transform 0.2s;
+                z-index: 500;
+                text-decoration: none;
+            }
+            #banana-egg:hover { opacity: 1; transform: rotate(-15deg) scale(1.2); }
+
         </style>
     </head>
     <body>
@@ -76,12 +98,16 @@
                 <p>Grant Long is a Tectonic Geomorphologist with interests in the dynamics of collisional margins and the role in shaping landscapes 
                     over geologic timescales. His primary research interests lie at the intersection of climate and tectonics, where he explores 
                     how these forces drive change in Earth's topography. His research approach is highly field-oriented, involving intensive field seasons 
-                    to gather samples. He is also passionate about the outdoors participating in skiing, climbing, hiking, biking, and anything to get outside.</p>
+                    to gather samples. He is also passionate about the outdoors participating in skiing, climbing, hiking, biking, and anything to get outside.
+                    Do you like <a class="egg-link" href="Recipes.html">banana</a> bread? Find the banana.
+                </p>
                 <p>Currently a PhD student at Stanford University.</p>
                 <p><span class="bold">Contact: <a href="mailto:glong1@stanford.edu">glong1@stanford.edu</a> (he/him)</span></p>
                 <p><a href="https://scholar.google.com/citations?user=y8t561kAAAAJ&hl=en">Google Scholar</a></p>
             </div>
         </div>
+
+        <a id="banana-egg" href="Recipes.html" title="">🍌</a>
 
         <div id="basebar">
             <a class="base-buttons" href="index.html">Home</a>
