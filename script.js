@@ -1,26 +1,33 @@
-window.addEventListener('scroll', function() {
-    var navbar = document.getElementById('navbar');
-    var links = document.querySelectorAll('#navbar a');
-    var name = document.querySelector('.nav-name');
-    var topbutton = document.getElementById('topbutton');
+// Elements are queried once, not on every scroll event.
+const navbar = document.getElementById('navbar');
+const topbutton = document.getElementById('topbutton');
 
-    if (window.scrollY > 10) {
-        navbar.style.backgroundColor = 'rgb(27, 27, 27)';
-        links.forEach(function(link) { link.style.color = 'white'; });
-        name.style.color = 'white';
-    } else {
-        navbar.style.backgroundColor = 'transparent';
-        links.forEach(function(link) { link.style.color = 'black'; });
-        name.style.color = 'black';
+// Last known state; DOM is written only when a state actually changes.
+let scrolled = false;
+let topVisible = false;
+
+function onScroll() {
+    const y = window.scrollY;
+
+    // Navbar color is handled by the .scrolled class in style.css.
+    const nowScrolled = y > 10;
+    if (nowScrolled !== scrolled) {
+        scrolled = nowScrolled;
+        navbar.classList.toggle('scrolled', scrolled);
     }
 
-    if (window.scrollY > 300) {
-        topbutton.style.display = 'block';
-    } else {
-        topbutton.style.display = 'none';
+    // Show the back-to-top button after 300 px.
+    const nowTop = y > 300;
+    if (nowTop !== topVisible) {
+        topVisible = nowTop;
+        topbutton.style.display = topVisible ? 'block' : 'none';
     }
-});
+}
 
-document.getElementById('topbutton').addEventListener('click', function() {
+// passive: true tells the browser this handler never calls preventDefault().
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll(); // set the correct state if the page loads already scrolled
+
+topbutton.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });

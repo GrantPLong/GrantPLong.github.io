@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Recipes – Grant P Long</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <style>
+            body { display: flex; flex-direction: column; min-height: 100vh; }
+
+            #recipe-content {
+                padding: 10px;
+                background-color: white;
+                text-align: center;
+                font-family: 'Georgia', serif;
+                font-size: 20px;
+            }
+
+            .recipe-container {
+                max-width: 800px;
+                margin: 0 auto;
+                text-align: left;
+                padding: 20px;
+            }
+
+            .recipe-meta {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 20px 0;
+                font-size: 14px;
+                font-family: Arial, sans-serif;
+                border-top: 1px solid #ddd;
+                border-bottom: 1px solid #ddd;
+                padding: 14px 0;
+            }
+
+            .meta-item {
+                background: #f5f5f5;
+                padding: 6px 14px;
+                border-radius: 3px;
+            }
+
+            .meta-item strong {
+                display: block;
+                font-size: 10px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: #888;
+                margin-bottom: 2px;
+            }
+
+            /* Multiplier */
+            .multiplier-block {
+                background: #fffbf0;
+                border: 1px solid #f0d080;
+                border-radius: 5px;
+                padding: 14px 18px;
+                margin-bottom: 20px;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+            }
+
+            .multiplier-block label {
+                display: block;
+                font-size: 11px;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #888;
+                margin-bottom: 8px;
+            }
+
+            .multiplier-block .banana-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .multiplier-block input[type=number] {
+                width: 70px;
+                padding: 6px 10px;
+                font-size: 18px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                text-align: center;
+                font-family: Arial, sans-serif;
+            }
+
+            .multiplier-block .banana-display {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+
+            .multiplier-block .scale-note {
+                font-size: 12px;
+                color: #aaa;
+                margin-top: 6px;
+            }
+
+            .ingredient-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-family: Arial, sans-serif;
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .ingredient-table th {
+                text-align: left;
+                font-size: 11px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: #888;
+                border-bottom: 2px solid navy;
+                padding: 8px 12px;
+            }
+
+            .ingredient-table th:not(:first-child),
+            .ingredient-table td:not(:first-child) { text-align: right; }
+
+            .ingredient-table td {
+                padding: 10px 12px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .optional { font-size: 12px; color: #aaa; font-style: italic; }
+
+            .step-block {
+                border-left: 3px solid navy;
+                padding: 10px 20px;
+                margin: 15px 0;
+                font-family: Arial, sans-serif;
+                font-size: 15px;
+            }
+
+            .step-block h3 {
+                font-size: 12px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: navy;
+                margin: 0 0 6px 0;
+                font-family: Arial, sans-serif;
+            }
+
+            .step-block p { margin: 0; line-height: 1.7; color: #333; text-align: left; }
+
+            .cook-times { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+            .cook-time-item {
+                background: #f5f5f5;
+                border: 1px solid #ddd;
+                padding: 6px 14px;
+                border-radius: 3px;
+                font-size: 13px;
+            }
+
+            .cook-time-item strong {
+                display: block;
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: #888;
+                margin-bottom: 2px;
+            }
+
+            .notes-list {
+                list-style: none;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                color: #666;
+            }
+
+            .notes-list li {
+                padding: 6px 0;
+                border-bottom: 1px solid #f0f0f0;
+                display: flex;
+                gap: 10px;
+            }
+
+            .notes-list li::before { content: "—"; color: navy; flex-shrink: 0; }
+
+            .sec-label {
+                display: block;
+                font-family: Arial, sans-serif;
+                font-size: 11px;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #888;
+                margin: 28px 0 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <nav id="navbar">
+            <b class="nav-name">Grant P Long</b>
+            <a class="nav-home" href="index.html">Home</a>
+            <a class="nav-cv" href="CV.html">CV</a>
+            <a class="nav-research" href="Research.html">Research</a>
+            <a class="nav-photos" href="Photos.html">Field Photos</a>
+        </nav>
+        <button id="topbutton">↑</button>
+
+        <div id="recipe-content">
+            <h1 style="font-size: 50px; margin: 30px 0 0;">Recipes</h1>
+
+            <div class="recipe-container">
+
+                <h2 style="font-size: 26px; margin-bottom: 4px;">Mother's Banana Muffins &amp; Bread</h2>
+                <p style="color: #888; font-family: Arial, sans-serif; font-size: 14px; font-style: italic; margin: 0 0 16px;">Sweet, moist, and easily adaptable — riper bananas, or frozen, better results.</p>
+
+                <!-- Multiplier -->
+                <div class="multiplier-block">
+                    <label>Recipe Multiplier — How many bananas do you have?</label>
+                    <div class="banana-row">
+                        <input type="number" id="banana-input" value="3" min="1" max="30">
+                        <span class="banana-display" id="banana-emoji">🍌🍌🍌</span>
+                    </div>
+                    <div class="scale-note" id="scale-note">Base recipe (3 bananas)</div>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item"><strong>Oven</strong>350°F / 175°C</div>
+                    <div class="meta-item"><strong>Prep</strong>15 min</div>
+                    <div class="meta-item"><strong>Cook</strong>25–30 min</div>
+                    <div class="meta-item"><strong>Yield</strong><span id="yield-val">12 muffins</span></div>
+                </div>
+
+                <span class="sec-label">Ingredients</span>
+                <table class="ingredient-table">
+                    <thead>
+                        <tr>
+                            <th>Ingredient</th>
+                            <th>Imperial</th>
+                            <th>Metric</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- data-base-imp and data-base-metric hold base (3-banana) values -->
+                        <!-- data-unit: cup, tsp, g, egg, count -->
+                        <tr>
+                            <td>All-purpose flour</td>
+                            <td id="imp-flour"></td>
+                            <td id="met-flour"></td>
+                        </tr>
+                        <tr>
+                            <td>Baking powder</td>
+                            <td id="imp-bp"></td>
+                            <td id="met-bp"></td>
+                        </tr>
+                        <tr>
+                            <td>Baking soda</td>
+                            <td id="imp-bs"></td>
+                            <td id="met-bs"></td>
+                        </tr>
+                        <tr>
+                            <td>Salt</td>
+                            <td id="imp-salt"></td>
+                            <td id="met-salt"></td>
+                        </tr>
+                        <tr>
+                            <td>Large bananas, mashed</td>
+                            <td id="imp-banana"></td>
+                            <td id="met-banana"></td>
+                        </tr>
+                        <tr>
+                            <td>White granulated sugar</td>
+                            <td id="imp-sugar"></td>
+                            <td id="met-sugar"></td>
+                        </tr>
+                        <tr>
+                            <td>Egg</td>
+                            <td id="imp-egg"></td>
+                            <td id="met-egg"></td>
+                        </tr>
+                        <tr>
+                            <td>Butter, melted</td>
+                            <td id="imp-butter"></td>
+                            <td id="met-butter"></td>
+                        </tr>
+                        <tr>
+                            <td>Chocolate chips <span class="optional">optional</span></td>
+                            <td id="imp-choc"></td>
+                            <td id="met-choc"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <span class="sec-label">Instructions</span>
+
+                <div class="step-block">
+                    <h3>Step 1 — Prep</h3>
+                    <p>Preheat oven to 350°F (175°C). Grease or line your muffin tin. In a bowl, sift together the flour, baking powder, baking soda, and salt. Set aside.</p>
+                </div>
+
+                <div class="step-block">
+                    <h3>Step 2 — Mix</h3>
+                    <p>In a separate large bowl, combine the mashed bananas, sugar, egg, and melted butter. Mix until well combined. Fold in the flour mixture little by little until just smooth — do not overmix. Fold in chocolate chips or nuts if using. Scoop batter into the prepared tin.</p>
+                </div>
+
+                <div class="step-block">
+                    <h3>Step 3 — Bake</h3>
+                    <p>Bake until the tops spring back lightly when tapped.</p>
+                    <div class="cook-times">
+                        <div class="cook-time-item"><strong>Muffins</strong>25–30 min</div>
+                        <div class="cook-time-item"><strong>Mini muffins</strong>10–15 min</div>
+                        <div class="cook-time-item"><strong>Loaf</strong>50–60 min</div>
+                    </div>
+                </div>
+
+                <span class="sec-label" style="margin-top: 28px;">Notes</span>
+                <ul class="notes-list">
+                    <li>The riper the bananas, the sweeter and more flavorful the result.</li>
+                    <li>Do not overmix once the flour is added — this keeps the crumb tender.</li>
+                    <li>Chocolate chips can be folded into the batter or sprinkled on top before baking.</li>
+                    <li>Cooled muffins freeze well for up to 3 months.</li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div id="basebar">
+            <a class="base-buttons" href="index.html">Home</a>
+            <a class="base-buttons" href="CV.html">CV</a>
+            <a class="base-buttons" href="Research.html">Research</a>
+            <a class="base-buttons" href="Photos.html">Field Photos</a>
+            <a class="base-buttons" href="mailto:glong1@stanford.edu">Email</a>
+        </div>
+
+        <script src="script.js"></script>
+        <script>
+            // Base amounts for 3 bananas
+            const base = {
+                flour:  { imp: 1.5,   impUnit: 'cup',  met: 190,  metUnit: 'g' },
+                bp:     { imp: 1,     impUnit: 'tsp',  met: 4,    metUnit: 'g' },
+                bs:     { imp: 1,     impUnit: 'tsp',  met: 6,    metUnit: 'g' },
+                salt:   { imp: 0.5,   impUnit: 'tsp',  met: 3,    metUnit: 'g' },
+                banana: { imp: 3,     impUnit: 'count',met: 360,  metUnit: 'g' },
+                sugar:  { imp: 0.75,  impUnit: 'cup',  met: 150,  metUnit: 'g' },
+                egg:    { imp: 1,     impUnit: 'egg',  met: 1,    metUnit: 'egg' },
+                butter: { imp: 0.5,   impUnit: 'cup',  met: 113,  metUnit: 'g' },
+                choc:   { imp: 0.5,   impUnit: 'cup',  met: 85,   metUnit: 'g' },
+            };
+
+            // Convert decimal cups/tsp to a readable fraction string
+            function toFraction(val, unit) {
+                const fracs = [
+                    [1/8, '⅛'], [1/4, '¼'], [1/3, '⅓'], [3/8, '⅜'],
+                    [1/2, '½'], [5/8, '⅝'], [2/3, '⅔'], [3/4, '¾'], [7/8, '⅞']
+                ];
+                if (val <= 0) return '0 ' + unit;
+                const whole = Math.floor(val);
+                const rem = val - whole;
+                let fracStr = '';
+                if (rem > 0.05) {
+                    let best = fracs[0], bestDiff = Math.abs(rem - fracs[0][0]);
+                    for (const f of fracs) {
+                        const d = Math.abs(rem - f[0]);
+                        if (d < bestDiff) { bestDiff = d; best = f; }
+                    }
+                    fracStr = best[1];
+                }
+                const wholeStr = whole > 0 ? whole + (fracStr ? '' : '') : '';
+                const result = (wholeStr + fracStr).trim() || '0';
+                return result + ' ' + unit;
+            }
+
+            function formatImp(val, unit) {
+                if (unit === 'egg') {
+                    const n = Math.max(1, Math.round(val));
+                    return n + ' large';
+                }
+                if (unit === 'count') {
+                    const n = Math.round(val);
+                    return n + ' (~' + toFraction(val * 0.5, 'cups') + ')';
+                }
+                if (unit === 'cup' || unit === 'tsp') {
+                    return toFraction(val, unit + (val !== 1 ? 's' : ''));
+                }
+                return val.toFixed(1) + ' ' + unit;
+            }
+
+            function formatMet(val, unit) {
+                if (unit === 'egg') {
+                    return Math.max(1, Math.round(val)) + ' large';
+                }
+                if (unit === 'g') {
+                    return Math.round(val) + ' g';
+                }
+                return val + ' ' + unit;
+            }
+
+            function update() {
+                const bananas = parseFloat(document.getElementById('banana-input').value) || 3;
+                const m = bananas / 3;
+
+                // Banana emoji display (cap at 10 for sanity)
+                const emojiCount = Math.min(bananas, 10);
+                document.getElementById('banana-emoji').textContent = '🍌'.repeat(Math.round(emojiCount));
+
+                // Scale note
+                const note = m === 1 ? 'Base recipe (3 bananas)' :
+                    (m % 1 === 0 ? m + '× recipe' : m.toFixed(2) + '× recipe');
+                document.getElementById('scale-note').textContent = note;
+
+                // Yield
+                document.getElementById('yield-val').textContent = Math.round(12 * m) + ' muffins';
+
+                // Update each ingredient
+                for (const [key, b] of Object.entries(base)) {
+                    const impEl = document.getElementById('imp-' + key);
+                    const metEl = document.getElementById('met-' + key);
+                    if (impEl) impEl.textContent = formatImp(b.imp * m, b.impUnit);
+                    if (metEl) metEl.textContent = formatMet(b.met * m, b.metUnit);
+                }
+            }
+
+            document.getElementById('banana-input').addEventListener('input', update);
+            update(); // init on load
+        </script>
+    </body>
+</html>
